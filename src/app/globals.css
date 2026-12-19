@@ -98,3 +98,17 @@
 @media(hover:hover){.footer-top nav a:hover,.footer-top>div:last-child a:hover,.footer-bottom a:hover{color:var(--brand-yellow)}.footer-social .social-dot:hover{background:var(--brand-yellow);color:var(--brand-blue-dark)}}
 @media(max-width:700px){.site-footer{padding-top:48px}.footer-brand .brand{width:150px;height:75px}}
 @media(max-width:380px){.site-header .brand{width:104px;height:52px}.live-pill-compact{padding:8px 11px;font-size:.66rem;letter-spacing:.06em}.mobile-tools{gap:8px}}
+/* Íconos Tabler y logos de redes (svgl) */
+.icon{flex:none;display:inline-block;vertical-align:middle}
+.social-dot{background:var(--brand-white);color:var(--brand-blue);border:1.5px solid var(--line);box-shadow:0 4px 12px color-mix(in srgb,var(--brand-blue) 10%,transparent)}
+.social-whatsapp{background:var(--brand-white)}
+.social-dot .brand-logo{display:block}
+.footer-social .social-dot{background:var(--brand-white);border-color:transparent}
+@media(hover:hover){.social-facebook:hover,.social-whatsapp:hover,.footer-social .social-dot:hover{background:var(--brand-white);border-color:var(--brand-yellow);box-shadow:0 0 0 3px var(--brand-yellow)}}
+.footer-link{display:inline-flex;align-items:center;gap:9px}
+.footer-link .icon{color:var(--brand-yellow)}
+.footer-link .icon:last-child:not(:first-child){color:inherit;opacity:.7}
+.contact-link{display:inline-flex;align-items:center;gap:10px}
+.campaign-title{display:inline-flex;align-items:center;gap:6px}
+.screen-sticker{display:inline-flex;align-items:center;gap:6px}
+.button .brand-logo{flex:none}
