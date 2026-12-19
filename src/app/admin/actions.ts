@@ -30,7 +30,7 @@ export async function saveRecord(resource:string,id:string,_prev:SaveState,form:
   const table=resource as Exclude<keyof Rows,'profiles'|'ad_events'|'media'>;
   const query=id==='new'?db.from(table).insert(payload as never):db.from(table).update(payload as never).eq('id',id);
   const {data,error}=await query.select('id').single();
-  if(error)return{error:error.code==='23505'?'Ya existe una sección con esa función. Edita la existente.':'No se pudo guardar. Revisa los datos, las migraciones y tu acceso.',success:''};
+  if(error)return{error:error.code==='23505'?(resource==='posts'?'Ya existe una noticia con esa dirección. Cambia el título o la dirección.':'Ya existe una sección con esa función. Edita la existente.'):'No se pudo guardar. Revisa los datos, las migraciones y tu acceso.',success:''};
   refresh();return{error:'',success:'Cambios guardados. El contenido publicado ya está disponible.',id:data.id};
 }
 export async function deleteRecord(resource:string,id:string,_prev:SaveState,form:FormData):Promise<SaveState>{
