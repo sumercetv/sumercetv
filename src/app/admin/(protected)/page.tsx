@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { defaultSettings } from "@/lib/defaults";
 import { leadStatusLabels } from "@/lib/admin-config";
+import { missingResponsibleData } from "@/config/site";
 import { Icon, type IconName } from "@/components/icons";
 import type { Settings } from "@/lib/types";
 
@@ -64,13 +65,16 @@ export default async function Dashboard() {
       action: "Agregar WhatsApp",
     });
   const filler = /pendiente|provisional|se puede editar/i;
-  if (filler.test(settings.privacy))
+  const missing = missingResponsibleData().filter((f) => f !== "phone");
+  if (missing.length)
     pending.push({
-      text: "El aviso de tratamiento de datos todavía tiene texto de relleno y es lo que acepta quien llena el formulario.",
-      href: "/admin/site_settings",
-      action: "Escribir aviso",
+      text: `A la política de datos (/privacidad) le falta: ${missing
+        .map((f) => ({ legalName: "razón social", nit: "NIT", address: "dirección", email: "correo" })[f] ?? f)
+        .join(", ")}. Mientras tanto Google no la indexa.`,
+      href: "/privacidad",
+      action: "Ver política",
     });
-  else if (!settings.privacy_ready)
+  if (!settings.privacy_ready)
     pending.push({
       text: "El aviso de tratamiento de datos no está aprobado, así que el formulario no recibe solicitudes.",
       href: "/admin/site_settings",
