@@ -12,5 +12,5 @@ export async function processImage(input: Buffer, edits: ImageEdits, expectedFor
   const cropped = await sharp(oriented.data, options).extract(cropPixels(oriented.info.width, oriented.info.height, edits)).png().toBuffer();
   return sharp(cropped, options).flop(edits.flip).rotate(edits.rotation)
     .resize({ width: edits.maxSize, height: edits.maxSize, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 85, alphaQuality: 100 }).toBuffer({ resolveWithObject: true });
+    .webp({ quality: 90, alphaQuality: 100, smartSubsample: true }).toBuffer({ resolveWithObject: true });
 }
