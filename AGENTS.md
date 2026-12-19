@@ -10,6 +10,7 @@ Solo pueden emplearse estos colores de marca en la interfaz:
 - Rojo (Opcional)
 - Verde (Opcional)
 - Naranja (Opcional)
+- Azul oscuro del canal: #0B297E (token --brand-blue-dark). Es el azul más oscuro del logo (contorno de las letras). Por decisión del propietario (dic 2026) se usa como fondo del pie de página; no extenderlo a otras zonas sin pedirlo.
 No añadir negro, azul oscuro, grises, gradientes con otros colores ni paletas por defecto de componentes. El texto principal debe utilizar azul; las superficies y fondos, blanco suave; el amarillo se reserva para destacados y acciones. Se permiten opacidades y mezclas de estos mismos tres colores exclusivamente, sin introducir nuevos colores base. Definir tokens CSS centrales (--brand-blue, --brand-yellow, --brand-white) y usarlos en todos los componentes, incluidos formularios, dashboard, estados y gráficos. El reproductor de vídeo y las imágenes fotográficas pueden contener sus colores naturales: la restricción se aplica a la interfaz, no al material audiovisual ni a fotografías/logotipos de terceros. Preservar los colores oficiales existentes dentro del logo.
 
 Comprobar contraste WCAG AA, especialmente texto azul sobre blanco suave y azul sobre amarillo. Evitar texto amarillo sobre fondo blanco. Nunca depender únicamente del color para comunicar estados.
