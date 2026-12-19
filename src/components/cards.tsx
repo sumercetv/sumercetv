@@ -14,12 +14,21 @@ const cop = (v: number) => new Intl.NumberFormat('es-CO', { style: 'currency', c
 function FromPrice({ plan }: { plan: Plan }) {
   return plan.price_cop !== null && plan.price_cop > 0 ? <p className="price"><small>Desde</small> {cop(plan.price_cop)} {plan.period && <small>{plan.period}</small>}</p> : null;
 }
-export function PlanCard({ plan }: { plan: Plan }) {
-  return <article className="plan-card"><span className="eyebrow">Plan SUMERCÉ TV</span><h3>{plan.name}</h3><p>{plan.description}</p><FromPrice plan={plan}/><ul className="feature-list">{plan.features.map((f,i)=><li key={i}><Icon name="check"/>{f}</li>)}</ul>{plan.benefits && <p className="form-hint">{plan.benefits}</p>}<Link className="button button-yellow" href={`/contacto?plan=${encodeURIComponent(plan.name)}`}>Cotizar este plan <Icon/></Link></article>;
+// Tarjetas del mismo alto: los primeros 5 puntos a la vista y el resto en un desplegable sin JavaScript.
+const VISIBLE_FEATURES = 5;
+export function PlanCard({ plan, label = 'Marketing digital', featured = false }: { plan: Plan; label?: string; featured?: boolean }) {
+  const visible = plan.features.slice(0, VISIBLE_FEATURES);
+  const extra = plan.features.slice(VISIBLE_FEATURES);
+  return <article className={featured ? 'plan-card plan-featured' : 'plan-card'}>{featured && <span className="plan-badge">Recomendado</span>}<span className="eyebrow">{label}</span><h3>{plan.name}</h3><p>{plan.description}</p><FromPrice plan={plan}/><ul className="feature-list">{visible.map((f,i)=><li key={i}><Icon name="check"/>{f}</li>)}</ul>{extra.length>0&&<details className="plan-more"><summary>Ver todo lo que incluye (+{extra.length})</summary><ul className="feature-list">{extra.map((f,i)=><li key={i}><Icon name="check"/>{f}</li>)}</ul></details>}{plan.benefits && <p className="form-hint">{plan.benefits}</p>}<Link className="button button-yellow" href={`/contacto?plan=${encodeURIComponent(plan.name)}`}>Cotizar este plan <Icon/></Link></article>;
+}
+// Portada: tres puertas de entrada al catálogo (pauta en TV, marketing y producción).
+export type OfferArea = { key: string; title: string; text: string; href: string; icon: 'tv' | 'megaphone' | 'video'; items: string[] };
+export function OfferCards({ areas }: { areas: OfferArea[] }) {
+  return <div className="card-grid offer-grid">{areas.map(a=><Link key={a.key} href={a.href} className="offer-card"><span className="offer-icon"><Icon name={a.icon} size={30}/></span><h3>{a.title}</h3><p>{a.text}</p>{a.items.length>0&&<ul>{a.items.map(i=><li key={i}>{i}</li>)}</ul>}<span className="text-link">Ver opciones <Icon/></span></Link>)}</div>;
 }
 // Pauta: cada variante (p. ej. 20, 40 o 90 salidas diarias de 30 s) se muestra como opción del mismo horario.
 export function PautaCard({ plan }: { plan: Plan }) {
-  return <article className="plan-card pauta-card"><span className="eyebrow">Pauta publicitaria</span><h3>{plan.name}</h3><p>{plan.description}</p><FromPrice plan={plan}/>{plan.features.length>0&&<><p className="pauta-label">Salidas diarias disponibles</p><ul className="pauta-options">{plan.features.map((f,i)=><li key={i}>{f}</li>)}</ul></>}{plan.benefits && <p className="form-hint">{plan.benefits}</p>}<Link className="button button-yellow" href={`/contacto?plan=${encodeURIComponent(plan.name)}`}>Cotizar pauta <Icon/></Link></article>;
+  return <article className="plan-card pauta-card"><span className="eyebrow">Pauta en TV · 30 segundos</span><h3>{plan.name}</h3><p>{plan.description}</p><FromPrice plan={plan}/>{plan.features.length>0&&<><p className="pauta-label">Salidas diarias disponibles</p><ul className="pauta-options">{plan.features.map((f,i)=><li key={i}>{f}</li>)}</ul></>}{plan.benefits && <p className="form-hint">{plan.benefits}</p>}<Link className="button button-yellow" href={`/contacto?plan=${encodeURIComponent(plan.name)}`}>Cotizar pauta <Icon/></Link></article>;
 }
 // Acordeón sin JavaScript (details/summary): la primera categoría abierta.
 export function ServiceAccordion({ services }: { services: Service[] }) {

@@ -7,7 +7,7 @@ import { safeExternal } from '@/lib/validation';
 import { whatsappNumber } from '@/lib/leads';
 import { BrandLogo } from './brand-logos';
 
-const links = [['/', 'Inicio'], ['/servicios', 'Servicios'], ['/en-vivo', 'En vivo'], ['/contacto', 'Contacto']];
+const links = [['/', 'Inicio'], ['/noticias', 'Noticias'], ['/servicios', 'Servicios'], ['/en-vivo', 'En vivo'], ['/contacto', 'Contacto']];
 
 function SocialLinks({ settings, className }: { settings: Settings; className: string }) {
   const wa = whatsappNumber(settings);

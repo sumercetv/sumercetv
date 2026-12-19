@@ -75,7 +75,7 @@ export function ContactForm({ initialInterest='',options,enabled,compact=false,s
     <div className="field"><label htmlFor={`${p}interest`}>{compact?'¿Qué te interesa?':'Servicio o plan de interés'}</label><select id={`${p}interest`} name="interest" value={interest} onChange={e=>setInterest(e.target.value)}>
       <option value="">Información general</option>
       {extra&&<option value={extra}>{extra}</option>}
-      {plans.length>0&&<optgroup label="Planes y pauta">{plans.map(o=><option key={o.id} value={o.name}>{o.name}</option>)}</optgroup>}
+      {plans.some(o=>/^pauta\b/i.test(o.name))&&<optgroup label="Pauta en TV">{plans.filter(o=>/^pauta\b/i.test(o.name)).map(o=><option key={o.id} value={o.name}>{o.name}</option>)}</optgroup>}{plans.some(o=>!/^pauta\b/i.test(o.name))&&<optgroup label="Planes">{plans.filter(o=>!/^pauta\b/i.test(o.name)).map(o=><option key={o.id} value={o.name}>{o.name}</option>)}</optgroup>}
       {services.length>0&&<optgroup label="Servicios">{services.map(o=><option key={o.id} value={o.name}>{o.name}</option>)}</optgroup>}
     </select></div>
     {!compact&&<div className="field"><label htmlFor="message">Mensaje <span>(opcional)</span></label><textarea id="message" name="message" maxLength={3000} rows={4} placeholder="Cuéntanos qué quieres lograr con tu marca."/></div>}
