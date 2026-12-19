@@ -83,6 +83,8 @@ Las pruebas de navegador comprueban las cuatro páginas públicas y login, metad
 
 Original conservado: `sumerce_tv_logoeditable.png`. Recorte final de 435 × 220, con 42.081 píxeles transparentes y 598 blancos opacos internos. El procesamiento final elimina el fondo exterior por conectividad y conserva el RGB del arte; no usa el redibujado de la extracción generativa evaluada. El prompt de esa evaluación y el procedimiento definitivo están en `public/brand/provenance.json`.
 
+Actualización 19 dic 2026: el recorte de 435 × 220 se veía borroso y con bordes dentados. Ahora los derivados salen de `sumerce_tv_logo_hd.png` (original ampliado x4 con Real-ESRGAN, máscara suavizada; ver `provenance.json`): logo WebP de 1600 px, PNG de 1000 px, favicon de 32/48/64 px.
+
 Derivados: `public/brand/logo.png`, `logo.webp`, `social.png`, `apple-touch-icon.png` y `public/favicon.ico`. Se revisaron visualmente el recorte y las capturas de escritorio y móvil.
 
 Contraste calculado del texto azul `#0645B5`: **7,88:1** sobre `#F7F9FC` y **5,16:1** sobre `#F9C526`. Ambas combinaciones superan AA para texto normal. Los estados usan texto además de color.

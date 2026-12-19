@@ -5,7 +5,7 @@ const config: NextConfig = {
   turbopack: { root: process.cwd() },
   poweredByHeader: false,
   async redirects() { return canonicalRedirects(); },
-  images: { formats: ['image/avif', 'image/webp'], remotePatterns: supabase ? [{ protocol: 'https', hostname: new URL(supabase).hostname, pathname: '/storage/v1/object/public/media/**' }] : [] },
+  images: { formats: ['image/avif', 'image/webp'], qualities: [75, 85, 90], remotePatterns: supabase ? [{ protocol: 'https', hostname: new URL(supabase).hostname, pathname: '/storage/v1/object/public/media/**' }] : [] },
   async headers() {
     return [{ source: '/(.*)', headers: [
       ...(!indexableDeployment() ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
