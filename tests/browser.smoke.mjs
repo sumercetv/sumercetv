@@ -48,7 +48,7 @@ test('Páginas públicas: SSR, SEO, móvil, accesibilidad y estado sin conexione
         if(route==='/contacto')assert.equal(await page.getByRole('button',{name:'Enviar solicitud'}).count(),0,'Sin backend no se muestra un formulario inutilizable');
 if(['/','/servicios','/en-vivo','/contacto'].includes(route)){const text=await page.locator('main').innerText();for(const bad of ['Cargando contenido','pendiente','provisional','Dejar vacío'])assert.equal(text.includes(bad),false,route+': '+bad);}
         await page.screenshot({path:`test-results/${route==='/'?'inicio':route.slice(1).replaceAll('/','-')}-${viewport.width}.png`,fullPage:true});
-        if(viewport.width===390&&route!=='/admin/login'){await page.getByText('Menú',{exact:false}).click();await page.getByRole('navigation',{name:'Navegación móvil'}).getByRole('link',{name:'Servicios',exact:true}).click();await page.waitForURL('**/servicios');}
+        if(viewport.width===390&&route!=='/admin/login'){await page.getByLabel('Abrir menú de navegación').click();await page.getByRole('navigation',{name:'Navegación móvil'}).getByRole('link',{name:'Servicios',exact:true}).click();await page.waitForURL('**/servicios');}
       }
       assert.deepEqual(errors,[],'Errores de JavaScript');await context.close();
     }
