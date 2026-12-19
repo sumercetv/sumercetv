@@ -291,3 +291,10 @@
   .player-start p{font-size:.8rem;margin-top:10px}
   .player-unmute{top:8px;right:8px;min-height:36px;padding:6px 12px;font-size:.75rem}
 }
+/* Encabezado corto en Servicios, Noticias y Contacto: el contenido empieza justo debajo. */
+.page-heading-compact+.section:not(.live-stage){padding-top:28px}
+.page-heading-compact+.service-jump{padding-top:16px}
+@media(max-width:700px){.page-heading-compact+.section:not(.live-stage){padding-top:20px}}
+/* Filtro de categorías de Noticias: botones redondos, no pestañas. */
+.news-filter ul{flex-wrap:wrap;gap:10px;overflow:visible;padding:0}
+.news-filter a{background:var(--brand-white);border:1.5px solid var(--brand-blue);border-radius:40px;min-height:44px}
