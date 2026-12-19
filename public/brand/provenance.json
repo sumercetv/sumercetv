@@ -1,7 +1,8 @@
 {
   "original": "sumerce_tv_logoeditable.png",
   "original_sha256": "30a84d6094647244d2c7ae8401c2e7aad3aef0694f51556b795653c11ef1d015",
-  "method": "Se evaluó image_gen y se descartó su recorte por alterar el relieve. Resultado final: máscara exterior por conectividad sobre los píxeles del original, sin redibujar. Exportaciones con sharp.",
-  "prompt": "Eliminar solo el fondo exterior blanco. Preservar letras, colores, bordes y blancos internos; exportar con transparencia real.",
-  "sourceWidth": 435
+  "master": "sumerce_tv_logo_hd.png",
+  "method": "Original de 447 px ampliado x4 con Real-ESRGAN (RealESRGAN_x4plus), que solo afina bordes sin redibujar letras, colores ni relieve. Fondo blanco separado con máscara suavizada (antialias) y sombra exterior semitransparente. Exportaciones con sharp.",
+  "sourceWidth": 1748,
+  "sourceHeight": 894
 }
