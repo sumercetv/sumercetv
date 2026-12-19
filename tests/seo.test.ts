@@ -53,11 +53,12 @@ test('Configuración real: robots, sitemap, cabeceras privadas y previews bloque
   try {
     process.env.VERCEL_ENV = 'preview';
     assert.deepEqual(robots(), { rules: [{ userAgent: '*', disallow: '/' }] });
-    assert.deepEqual(sitemap(), []);
+    assert.deepEqual(await sitemap(), []);
     const headers = await nextConfig.headers!();
     assert.ok(headers.find(h => h.source === '/(.*)')?.headers.some(h => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow'));
     process.env.VERCEL_ENV = 'production';
-    assert.equal(sitemap().length, 4);
+    assert.equal((await sitemap()).length, 5);
+    assert.ok((await sitemap()).some(e => e.url.endsWith('/noticias')));
     const productionHeaders = await nextConfig.headers!();
     for (const source of ['/admin/:path*', '/api/:path*']) assert.ok(productionHeaders.find(h => h.source === source)?.headers.some(h => h.key === 'X-Robots-Tag' && h.value.includes('noindex')));
     assert.ok(!productionHeaders.find(h => h.source === '/(.*)')?.headers.some(h => h.key === 'X-Robots-Tag'));
@@ -100,4 +101,14 @@ test('Texto para LLM: solo contenido publicado, sin datos privados, URLs técnic
   const unavailable = llmsContent({ ...content, services: [], plans: [], available: false });
   assert.match(unavailable, /No se pudo consultar el catálogo de servicios/);
   assert.doesNotMatch(unavailable, /No hay servicios publicados|No hay planes publicados/);
+});
+
+test('Noticias: dirección del artículo y validación antes de publicar', async () => {
+  const { slugify, schemas } = await import('../src/lib/validation');
+  assert.equal(slugify('¡Feria de Chiquinquirá 2027: así será!'), 'feria-de-chiquinquira-2027-asi-sera');
+  const base = { title: 'Feria de Chiquinquirá', slug: '', excerpt: '', body: '', image_url: '', image_alt: '', category: 'Eventos', author: '', published_at: '2026-12-19T15:00:00.000Z', featured: false, published: false };
+  const draft = schemas.posts.safeParse(base);
+  assert.ok(draft.success && draft.data.slug === 'feria-de-chiquinquira');
+  assert.equal(schemas.posts.safeParse({ ...base, published: true }).success, false, 'publicar exige foto principal');
+  assert.equal(schemas.posts.safeParse({ ...base, category: 'Otra' }).success, false);
 });
