@@ -1,4 +1,18 @@
-export function Icon({ name = 'arrow', size = 20 }: { name?: 'arrow' | 'play' | 'signal' | 'mail' | 'check' | 'plus' | 'chat'; size?: number }) {
-  const paths = { arrow: 'M5 12h14m-6-6 6 6-6 6', play: 'm9 5 11 7-11 7V5Z', signal: 'M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0m-5 3h2M2 8a15 15 0 0 1 20 0', mail: 'M3 5h18v14H3V5Zm0 0 9 8 9-8', check: 'm5 12 4 4L19 6', plus: 'M12 5v14M5 12h14', chat: 'M4 5h16v11H10l-6 4V5Zm4 4.5h8M8 12.5h5' };
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+// Íconos de Tabler Icons (MIT, https://tabler.io/icons), trazo de 24×24.
+const paths = {
+  arrow: ['M5 12l14 0', 'M13 18l6 -6', 'M13 6l6 6'],
+  external: ['M17 7l-10 10', 'M8 7l9 0l0 9'],
+  play: ['M7 4v16l13 -8l-13 -8'],
+  signal: ['M18.364 19.364a9 9 0 1 0 -12.728 0', 'M15.536 16.536a5 5 0 1 0 -7.072 0', 'M11 13a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'],
+  mail: ['M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10', 'M3 7l9 6l9 -6'],
+  phone: ['M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2'],
+  check: ['M5 12l5 5l10 -10'],
+  plus: ['M12 5l0 14', 'M5 12l14 0'],
+  chat: ['M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1'],
+  whatsapp: ['M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9', 'M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1'],
+  facebook: ['M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3'],
+} as const;
+export type IconName = keyof typeof paths;
+export function Icon({ name = 'arrow', size = 20 }: { name?: IconName; size?: number }) {
+  return <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name].map(d => <path key={d} d={d} />)}</svg>;
 }

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import type { Media } from '@/lib/types';
 import { isPublicMedia } from '@/lib/links';
+import { Icon } from './icons';
 
 const MediaEditor = dynamic(() => import('./media-editor'), { ssr: false, loading: () => <p role="status">Abriendo editor…</p> });
 
@@ -27,7 +28,7 @@ export function ImageField({ name, label, initialValue, required }: { name: stri
   return <div className="field image-field"><label htmlFor={name}>{label}{required ? ' *' : ''}</label>
     <input id={name} name={name} value={value} onChange={e => setValue(e.target.value)} required={required} maxLength={2048}/>
     {value && isPublicMedia(value) && <Image className="image-field-preview" src={value} width={320} height={180} alt="Imagen seleccionada para este contenido" sizes="320px"/>}
-    <div className="actions"><button className="button button-outline" type="button" disabled={busy} onClick={load}>{busy && <span className="spinner" aria-hidden="true"/>}{busy ? 'Cargando…' : media ? 'Actualizar biblioteca' : 'Elegir de Multimedia'}</button><a href="/admin/media" target="_blank" rel="noopener noreferrer" className="text-link">Subir imágenes ↗</a></div>
+    <div className="actions"><button className="button button-outline" type="button" disabled={busy} onClick={load}>{busy && <span className="spinner" aria-hidden="true"/>}{busy ? 'Cargando…' : media ? 'Actualizar biblioteca' : 'Elegir de Multimedia'}</button><a href="/admin/media" target="_blank" rel="noopener noreferrer" className="text-link">Subir imágenes<Icon name="external" size={16}/></a></div>
     {media && media.length > 0 && <><label htmlFor={`${name}-library`}>Imágenes recientes</label><select id={`${name}-library`} value={selected?.id ?? ''} onChange={e => { const item = media.find(m => m.id === e.target.value); if (item) { setValue(item.url); setMessage('Imagen seleccionada. Guarda los cambios del formulario para publicarla.'); } }}><option value="">Selecciona una imagen</option>{media.map(m => <option key={m.id} value={m.id}>{m.name} · {m.width} × {m.height}</option>)}</select>{selected && <button className="button button-outline" type="button" onClick={() => setEditing(selected)}>Editar imagen seleccionada</button>}</>}
     {!required && value && <button type="button" className="text-link" onClick={() => { setValue(''); setMessage('Imagen retirada de este formulario. Guarda los cambios para aplicar.'); }}>Quitar imagen del contenido</button>}
     <small>Usa imágenes de esta biblioteca. La selección se publica al guardar el formulario.</small>
