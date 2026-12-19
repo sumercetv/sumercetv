@@ -25,7 +25,7 @@ export function CampaignCard({ campaign }: { campaign: Campaign }) {
     return()=>{observer.disconnect();clearTimeout(timer);document.removeEventListener('visibilitychange',onVisibility);};
   },[campaign.id]);
   if(!safeExternal(campaign.link_url)||!isPublicMedia(campaign.image_url))return null;
-  return <a ref={ref} className="campaign-card" href={campaign.link_url} target="_blank" rel="sponsored noopener noreferrer" onClick={()=>track(campaign.id,'click')}><Image src={campaign.image_url} alt={campaign.name} width={1200} height={420} sizes="(max-width: 700px) 100vw, 70vw"/><div className="campaign-copy"><strong className="campaign-title">{campaign.name}<Icon name="external" size={16}/></strong>{campaign.description && <p>{campaign.description}</p>}</div></a>;
+  return <a ref={ref} className="campaign-card" href={campaign.link_url} target="_blank" rel="sponsored noopener noreferrer" onClick={()=>track(campaign.id,'click')}><Image quality={85} src={campaign.image_url} alt={campaign.name} width={1200} height={420} sizes="(max-width: 700px) 100vw, 70vw"/><div className="campaign-copy"><strong className="campaign-title">{campaign.name}<Icon name="external" size={16}/></strong>{campaign.description && <p>{campaign.description}</p>}</div></a>;
 }
 export function CampaignPlacement({ campaigns, rotate = false }: { campaigns: Campaign[]; rotate?: boolean }){
   const [index,setIndex]=useState(0);
