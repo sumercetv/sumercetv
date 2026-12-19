@@ -146,9 +146,14 @@
 /* Sin fondos pastel: las franjas claras pasan a blanco con línea fina. */
 .section-wash{background:var(--brand-white);border-block:1px solid var(--line)}
 /* Servicios: accesos rápidos, tarjetas de plan del mismo alto y puertas de la portada. */
-.service-jump{padding-top:22px}
-.service-jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.service-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1.5px solid var(--brand-blue);border-radius:40px;font-weight:700;font-size:.88rem;transition:background .18s}
+/* Saltos de Servicios como pestañas de navegador: pegadas a la franja de abajo, esquinas redondas solo arriba.
+   La primera se funde con la franja azul de Pauta (clase jump-on-blue); las demás quedan claras. */
+.service-jump{padding-top:34px}
+.service-jump ul{list-style:none;margin:0;padding:0 0 0 4px;display:flex;align-items:end;gap:6px;overflow-x:auto;scrollbar-width:none}
+.service-jump ul::-webkit-scrollbar{display:none}
+.service-jump li{flex-shrink:0}
+.service-jump a{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;background:color-mix(in srgb,var(--brand-blue) 9%,var(--brand-white));border:1.5px solid color-mix(in srgb,var(--brand-blue) 22%,var(--brand-white));border-bottom:0;border-radius:14px 14px 0 0;font-weight:700;font-size:.88rem;white-space:nowrap;transition:background .18s,color .18s}
+.jump-on-blue li:first-child a{background:var(--brand-blue-dark);border-color:var(--brand-blue-dark);color:var(--brand-white);min-height:52px}
 .plan-grid{align-items:stretch}
 .plan-card{position:relative}
 .plan-card .feature-list{flex:0 0 auto}
@@ -168,7 +173,7 @@
 .offer-card li:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand-yellow);border:1px solid var(--brand-blue);margin-right:10px}
 .offer-card .text-link{margin-top:auto}
 .offer-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:var(--brand-blue-dark);color:var(--brand-yellow)}
-@media(hover:hover){.service-jump a:hover{background:var(--brand-yellow)}
+@media(hover:hover){.service-jump a:hover{background:var(--brand-yellow);color:var(--brand-blue)}
 .offer-card:hover{transform:translateY(-4px);border-color:var(--brand-blue);box-shadow:10px 12px 0 var(--brand-yellow)}}
 @media(max-width:700px){.plan-featured{box-shadow:6px 8px 0 var(--brand-yellow)}}
 @media(prefers-reduced-motion:reduce){.offer-card{transition:none}}
