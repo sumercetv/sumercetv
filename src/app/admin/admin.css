@@ -1,0 +1,213 @@
+/* Panel /admin: identidad SUMERCÉ TV (azul, amarillo y blanco), íconos Tabler. */
+.admin-app{--admin-soft:color-mix(in srgb,var(--brand-blue) 6%,var(--brand-white));--admin-line:color-mix(in srgb,var(--brand-blue) 16%,var(--brand-white));background:var(--brand-white);min-height:100vh}
+.admin-app .icon{flex:none}
+
+/* Encabezado */
+.admin-app .admin-header{position:sticky;top:0;z-index:30;background:var(--brand-white);border-bottom:1px solid var(--admin-line);padding:8px 0}
+.admin-app .admin-header .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.admin-app .admin-brand{display:flex;align-items:center;gap:12px}
+.admin-app .admin-header .brand{width:120px;height:56px}
+.admin-app .admin-brand-tag{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--brand-blue);color:var(--brand-white);border-radius:30px;padding:4px 10px}
+.admin-app .admin-header .actions{gap:10px;flex-wrap:nowrap}
+.admin-app .admin-header-button{min-height:42px;padding:9px 16px;gap:8px}
+
+/* Estructura */
+.admin-app .admin-shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-block:32px 80px}
+.admin-app .admin-side{position:relative}
+.admin-app .admin-side-desktop{position:sticky;top:96px}
+.admin-app .admin-menu{display:none}
+.admin-app .admin-nav{display:flex;flex-direction:column;gap:2px}
+.admin-app .admin-nav-group{display:flex;flex-direction:column;gap:2px;margin-top:18px}
+.admin-app .admin-nav-title{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:0 12px 6px;color:color-mix(in srgb,var(--brand-blue) 75%,var(--brand-white))}
+.admin-app .admin-nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border:0;border-radius:8px;font-size:.86rem;font-weight:600;line-height:1.3}
+.admin-app .admin-nav a:hover{background:var(--admin-soft)}
+.admin-app .admin-nav a[aria-current=page]{background:var(--brand-blue);color:var(--brand-white)}
+.admin-app .admin-nav a[aria-current=page] .icon{color:var(--brand-yellow)}
+.admin-app .admin-main{min-width:0}
+
+/* Títulos */
+.admin-app .admin-back{font-size:.85rem;margin-bottom:18px;border:0;padding:0}
+.admin-app .admin-title{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px}
+.admin-app .admin-title .eyebrow{margin-bottom:10px}
+.admin-app .admin-main h1{font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.03em;margin-bottom:8px}
+.admin-app .admin-main h2{font-size:1.2rem;letter-spacing:-.02em;margin-bottom:14px}
+.admin-app .admin-title p{font-size:.9rem;max-width:640px;margin:0}
+.admin-app .admin-title .button{flex:none;gap:8px}
+
+/* Tarjetas del resumen */
+.admin-app .admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.admin-app .admin-stats-2{grid-template-columns:repeat(2,1fr);margin-bottom:0}
+.admin-app .stat{position:relative;padding:18px 20px;border:1px solid var(--admin-line);border-radius:12px;background:var(--brand-white);display:flex;flex-direction:column;gap:2px;transition:border-color .18s,transform .18s}
+.admin-app a.stat:hover{border-color:var(--brand-blue);transform:translateY(-2px)}
+.admin-app .stat strong{font-size:2rem;line-height:1.15}
+.admin-app .stat span{font-size:.8rem}
+.admin-app .stat-icon{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--brand-yellow);display:grid;place-items:center}
+.admin-app .admin-columns{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.admin-app .admin-card{border:1px solid var(--admin-line);border-radius:14px;padding:22px;background:var(--brand-white);margin-bottom:18px}
+.admin-app .admin-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.admin-app .admin-card-head h2{margin:0}
+.admin-app .admin-card .text-link{border:0;padding:0;font-size:.82rem;text-decoration:underline;text-underline-offset:3px}
+.admin-app .todo-list{list-style:none;margin:0;padding:0}
+.admin-app .todo-list li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--admin-line);font-size:.86rem}
+.admin-app .todo-list li:first-child{border-top:0;padding-top:0}
+.admin-app .todo-list li>.icon{color:var(--brand-blue);background:color-mix(in srgb,var(--brand-yellow) 45%,var(--brand-white));border-radius:50%;padding:3px;width:26px;height:26px}
+.admin-app .todo-list .text-link{white-space:nowrap}
+.admin-app .todo-done{display:flex;gap:10px;align-items:center;margin:0;font-size:.9rem}
+.admin-app .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-app .quick-link{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:10px;background:var(--admin-soft);font-size:.84rem;font-weight:700;transition:background .18s}
+.admin-app .quick-link:hover{background:color-mix(in srgb,var(--brand-yellow) 40%,var(--brand-white))}
+.admin-app .lead-list{list-style:none;margin:0;padding:0}
+.admin-app .lead-list li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--admin-line);font-size:.85rem}
+.admin-app .lead-list a{display:flex;flex-direction:column}
+.admin-app .lead-list a span{font-size:.78rem}
+.admin-app .lead-list time{font-size:.75rem;white-space:nowrap}
+
+/* Insignias */
+.admin-app .badge{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;border:1px solid var(--admin-line);border-radius:20px;padding:3px 10px;white-space:nowrap;background:var(--brand-white)}
+.admin-app .badge-on,.admin-app .badge-published,.admin-app .badge-nuevo{background:var(--brand-yellow);border-color:var(--brand-yellow)}
+.admin-app .badge-warn{border:1px dashed var(--brand-blue)}
+
+/* Filtros y listados */
+.admin-app .filter-row{display:flex;gap:10px;align-items:flex-end;margin-bottom:18px;flex-wrap:wrap}
+.admin-app .filter-row .field{margin:0;flex:1 1 200px}
+.admin-app .filter-row .field:nth-child(2){flex:0 1 190px}
+.admin-app .filter-row .button{gap:8px}
+.admin-app .record-list{list-style:none;margin:0;padding:0;border:1px solid var(--admin-line);border-radius:12px;overflow:hidden}
+.admin-app .record-list li+li{border-top:1px solid var(--admin-line)}
+.admin-app .record{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:16px;padding:12px 16px;background:var(--brand-white);transition:background .15s}
+.admin-app .record:hover{background:var(--admin-soft)}
+.admin-app .record:not(:has(.record-thumb)){grid-template-columns:minmax(0,1fr) auto auto auto}
+.admin-app .record-thumb{width:72px;height:48px;border-radius:8px;overflow:hidden;background:var(--admin-soft);display:grid;place-items:center}
+.admin-app .record-thumb img{width:100%;height:100%;object-fit:cover}
+.admin-app .record-thumb-logo img{object-fit:contain;padding:4px}
+.admin-app .record-main{display:flex;flex-direction:column;min-width:0}
+.admin-app .record-main strong{font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-app .record-main span{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-app .record-info{font-size:.78rem;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.admin-app .record-edit{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--admin-line)}
+.admin-app .record:hover .record-edit{background:var(--brand-yellow);border-color:var(--brand-yellow)}
+.admin-app .notice-setup strong{display:block;margin-bottom:6px}
+.admin-app .notice-setup p{margin:0}
+
+/* Formularios */
+.admin-app .admin-form{display:grid;grid-template-columns:minmax(0,760px);gap:24px;align-items:start}
+.admin-app .admin-form-preview{grid-template-columns:minmax(0,1fr) 300px}
+.admin-app .admin-form-preview>.danger-zone{grid-column:1}
+.admin-app .admin-fieldset{border:1px solid var(--admin-line);border-radius:14px;padding:20px 22px 4px;margin:0 0 18px;background:var(--brand-white);min-width:0}
+.admin-app .admin-fieldset legend{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:0 8px;margin-left:-8px}
+.admin-app .field label{font-size:.84rem}
+.admin-app .field input,.admin-app .field textarea,.admin-app .field select{background:var(--brand-white);border-radius:8px}
+.admin-app .field input:focus,.admin-app .field textarea:focus,.admin-app .field select:focus{border-color:var(--brand-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-yellow) 55%,var(--brand-white));outline:0}
+.admin-app .field textarea.textarea-tall{min-height:340px}
+.admin-app .required{color:var(--brand-blue);font-weight:800}
+.admin-app .field-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.admin-app .counter{white-space:nowrap;font-variant-numeric:tabular-nums}
+.admin-app .counter-near{font-weight:800;background:color-mix(in srgb,var(--brand-yellow) 50%,var(--brand-white));border-radius:4px;padding:0 4px}
+.admin-app .switch-field{margin:6px 0 18px;align-items:flex-start}
+.admin-app .switch-field span{display:flex;flex-direction:column;gap:2px;font-weight:600}
+.admin-app .switch-field small{font-weight:400}
+.admin-app .switch-field input{appearance:none;width:42px;height:24px;border-radius:24px;border:1.5px solid var(--brand-blue);background:var(--brand-white);position:relative;cursor:pointer;margin-top:0;display:block;transition:background .18s}
+.admin-app .switch-field input:after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--brand-blue);transition:transform .18s}
+.admin-app .switch-field input:checked{background:var(--brand-blue)}
+.admin-app .switch-field input:checked:after{content:'';transform:translateX(18px);background:var(--brand-yellow)}
+.admin-app .save-bar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;margin:4px 0 0;background:var(--brand-white);border:1px solid var(--admin-line);border-radius:14px;box-shadow:0 -8px 24px color-mix(in srgb,var(--brand-blue) 10%,transparent)}
+.admin-app .save-bar .button{flex:none}
+.admin-app .save-bar-status{min-width:0;font-size:.84rem}
+.admin-app .save-bar-status p,.admin-app .save-bar-status .notice{margin:0}
+.admin-app .save-bar-status ul{margin:6px 0 0;padding-left:18px}
+.admin-app .save-ok{display:flex;align-items:center;gap:8px;font-weight:700}
+.admin-app .save-dirty{font-size:.82rem}
+.admin-app .danger-zone{border:1px dashed var(--admin-line);border-radius:14px;padding:14px 20px;margin-top:6px}
+.admin-app .admin-form .danger-zone summary{font-weight:700;cursor:pointer;margin:0}
+.admin-app .danger-zone[open] summary{margin-bottom:14px}
+.admin-app .lead-card dl{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;font-size:.88rem;margin:16px 0 0}
+.admin-app .lead-card dt{font-weight:700}
+.admin-app .lead-card dd{margin:0}
+.admin-app .lead-card .button{gap:8px}
+
+/* Imagen */
+.admin-app .image-field-row{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.admin-app .image-field-preview{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--admin-soft);border:1px solid var(--admin-line);display:grid;place-items:center;text-align:center}
+.admin-app .image-field-preview img{width:100%;height:100%;object-fit:cover}
+.admin-app .image-field-preview span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;padding:10px}
+.admin-app .image-field-logo{background-color:var(--brand-white);background-image:linear-gradient(45deg,var(--admin-soft) 25%,transparent 25%,transparent 75%,var(--admin-soft) 75%),linear-gradient(45deg,var(--admin-soft) 25%,transparent 25%,transparent 75%,var(--admin-soft) 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.admin-app .image-field-preview.image-field-logo img{object-fit:contain;padding:12px}
+.admin-app .image-field-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.admin-app .image-field-actions .button{gap:8px;min-height:44px;padding:10px 16px}
+.admin-app .image-field-actions .text-link{border:0;padding:0;font-size:.82rem;gap:6px;text-decoration:underline;text-underline-offset:3px}
+.admin-app .image-field-url{font-size:.75rem!important;min-height:38px!important;padding:8px 12px!important}
+.admin-app .media-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;max-height:340px;overflow:auto;padding:10px;border:1px solid var(--admin-line);border-radius:10px;background:var(--admin-soft)}
+.admin-app .media-pick{display:flex;flex-direction:column;gap:6px;padding:6px;border:2px solid transparent;border-radius:8px;background:var(--brand-white);text-align:left;font-size:.72rem;line-height:1.3}
+.admin-app .media-pick img{width:100%;height:80px;object-fit:contain;border-radius:4px}
+.admin-app .media-pick span{display:flex;flex-direction:column;overflow:hidden;word-break:break-all}
+.admin-app .media-pick:hover,.admin-app .media-pick[aria-selected=true]{border-color:var(--brand-blue)}
+.admin-app .media-pick[aria-selected=true]{box-shadow:0 0 0 3px var(--brand-yellow)}
+
+/* Vistas previas */
+.admin-app .admin-preview{position:sticky;top:96px;border:1px solid var(--admin-line);border-radius:14px;padding:18px;background:var(--brand-white);display:flex;flex-direction:column;gap:6px}
+.admin-app .admin-preview-label{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.admin-app .seo-preview strong{font-size:1.05rem;line-height:1.3;text-decoration:underline;text-underline-offset:3px}
+.admin-app .seo-preview p{font-size:.82rem;margin:0}
+.admin-app .seo-url{font-size:.74rem;word-break:break-all}
+.admin-app .news-preview-card{border:1px solid var(--admin-line);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.admin-app .news-preview-image{position:relative;aspect-ratio:16/9;background:var(--admin-soft);display:grid;place-items:center}
+.admin-app .news-preview-image img{object-fit:cover}
+.admin-app .news-preview-image span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem}
+.admin-app .news-preview-copy{padding:14px}
+.admin-app .news-preview-copy .eyebrow{margin-bottom:6px}
+.admin-app .news-preview-copy strong{display:block;font-size:1.02rem;line-height:1.25;margin-bottom:6px}
+.admin-app .news-preview-copy p{font-size:.8rem;margin:0}
+
+/* Multimedia (página existente) */
+.admin-app .media-card{border-color:var(--admin-line);background:var(--brand-white)}
+
+@media(max-width:1100px){
+  .admin-app .admin-stats{grid-template-columns:repeat(2,1fr)}
+  .admin-app .admin-columns{grid-template-columns:1fr}
+  .admin-app .admin-form-preview{grid-template-columns:minmax(0,1fr)}
+  .admin-app .admin-preview{position:static;order:-1}
+  .admin-app .admin-form-preview>.danger-zone{grid-column:auto}
+}
+@media(max-width:900px){
+  .admin-app .admin-shell{display:block;padding-top:14px}
+  .admin-app .admin-side-desktop{display:none}
+  .admin-app .admin-menu{display:block;margin-bottom:22px;border:1px solid var(--admin-line);border-radius:12px;background:var(--brand-white)}
+  .admin-app .admin-menu summary{display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:700;cursor:pointer;list-style:none;min-height:48px}
+  .admin-app .admin-menu summary::-webkit-details-marker{display:none}
+  .admin-app .admin-menu[open] summary{border-bottom:1px solid var(--admin-line)}
+  .admin-app .admin-menu .admin-nav{padding:8px 8px 14px;flex-direction:column;overflow:visible;margin:0}
+  .admin-app .admin-nav-group{margin-top:12px}
+}
+@media(max-width:700px){
+  .admin-app .admin-header .brand{width:96px;height:46px}
+  .admin-app .admin-brand-tag{display:none}
+  .admin-app .admin-header .container{flex-wrap:nowrap}
+  .admin-app .admin-header-button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .admin-app .admin-header-button{padding:9px 12px}
+  .admin-app .admin-title{flex-direction:column}
+  .admin-app .admin-title .button{width:100%}
+  .admin-app .admin-stats{grid-template-columns:1fr 1fr;gap:10px}
+  .admin-app .stat{padding:14px}
+  .admin-app .stat strong{font-size:1.6rem}
+  .admin-app .stat-icon{width:30px;height:30px;top:12px;right:12px}
+  .admin-app .stat-icon .icon{width:16px;height:16px}
+  .admin-app .admin-card{padding:16px}
+  .admin-app .todo-list li{grid-template-columns:auto 1fr}
+  .admin-app .todo-list .text-link{grid-column:2}
+  .admin-app .lead-list li{grid-template-columns:1fr auto}
+  .admin-app .lead-list time{grid-column:1}
+  .admin-app .record{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:12px}
+  .admin-app .record:not(:has(.record-thumb)){grid-template-columns:minmax(0,1fr) auto}
+  .admin-app .record-thumb{width:56px;height:40px;grid-row:span 2}
+  .admin-app .record-info{display:none}
+  .admin-app .record .badge{grid-column:2;justify-self:start}
+  .admin-app .record:not(:has(.record-thumb)) .badge{grid-column:1}
+  .admin-app .record-edit{grid-row:1;grid-column:-2}
+  .admin-app .admin-fieldset{padding:16px 14px 2px}
+  .admin-app .image-field-row{grid-template-columns:1fr}
+  .admin-app .save-bar{flex-direction:column;align-items:stretch;border-radius:12px 12px 0 0;margin-inline:-18px;padding:12px 18px}
+  .admin-app .save-bar .button{width:100%}
+  .admin-app .lead-card dl{grid-template-columns:1fr}
+  .admin-app .lead-card dt{margin-top:6px}
+  .admin-app .filter-row .field:nth-child(2){flex:1 1 100%}
+}
