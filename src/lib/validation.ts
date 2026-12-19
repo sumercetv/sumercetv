@@ -10,6 +10,14 @@ const image = text(2048).refine(isPublicMedia, 'Usa una imagen de la biblioteca 
 const order = z.coerce.number().int().min(-10000).max(10000);
 const base = { published: z.boolean(), sort_order: order };
 export const settingsSchema = z.object({ facebook: z.union([z.literal(''),url]), email: z.union([z.literal(''),z.email()]), phone: optionalText(30), whatsapp: z.string().regex(/^(|57\d{10})$/, 'Número colombiano: 57 seguido de 10 dígitos'), institutional: text(4000), institutional_ready: z.boolean(), privacy: text(12000), privacy_ready: z.boolean(), founders_enabled: z.boolean(), founders_total: z.coerce.number().int().min(0).max(100), founders_taken: z.coerce.number().int().min(0).max(100), founders_benefit: optionalText(160) }).refine(s => s.founders_taken <= s.founders_total, { message: 'Los cupos tomados no pueden superar el total', path: ['founders_taken'] });
+export const POST_CATEGORIES = ['Noticias','Comunidad','Eventos','Marcas','Programación'] as const;
+// Dirección del artículo: minúsculas, sin tildes ni signos, palabras separadas por guiones.
+export const slugify = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80).replace(/-+$/g, '');
+const postSchema = z.object({ title: text(160), slug: optionalText(90), excerpt: optionalText(300), body: optionalText(20000), image_url: z.union([z.literal(''),image]).transform(v => v || null), image_alt: optionalText(200), category: z.enum(POST_CATEGORIES), author: optionalText(80), published_at: z.iso.datetime({ offset: true }), featured: z.boolean(), published: z.boolean() })
+  .transform(v => ({ ...v, slug: slugify(v.slug || v.title) }))
+  .refine(v => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(v.slug), { message: 'La dirección debe tener letras o números', path: ['slug'] })
+  .refine(v => !v.published || !!v.image_url, { message: 'Para publicar, elige una foto principal', path: ['image_url'] })
+  .refine(v => !v.image_url || !!v.image_alt, { message: 'Describe la foto para personas con lector de pantalla', path: ['image_alt'] });
 export const schemas = {
   sections: z.object({ key: z.enum(['hero','intro','services','preview','benefits','sponsors','contact']), title: text(), body: optionalText(4000), items: optionalText(2000).transform(v=>v.split('\n').map(s=>s.trim()).filter(Boolean)), button_label: optionalText(80), button_url: text(2048).refine(safeLink, 'Enlace no permitido'), image_url: z.union([z.literal(''),image]).transform(v => v || null), image_alt: optionalText(200), ...base }),
   services: z.object({ name: text(), description: text(4000), category: text(80), image_url: z.union([z.literal(''),image]).transform(v => v || null), cta_label: text(80), ...base }),
@@ -19,6 +27,7 @@ export const schemas = {
   stream_config: z.object({ title: text(), source_type: z.enum(['hls','embed']), source_url: z.union([z.literal(''),url]), poster_url: z.union([z.literal(''),image]).transform(v => v || null), enabled: z.boolean(), published: z.boolean() }).refine(v => !v.enabled || !!v.source_url, 'Configura una fuente para habilitar la señal').refine(v => !v.source_url || (v.source_type === 'embed' ? allowedEmbed(v.source_url) : /\.m3u8$/i.test(new URL(v.source_url).pathname)), 'Usa HLS .m3u8 o un embed permitido'),
   pages: z.object({ title: text(100), description: text(200), heading:optionalText(180), introduction:optionalText(1000) }),
   site_settings: settingsSchema,
+  posts: postSchema,
   leads: z.object({ status: z.enum(['nuevo','contactado','en-proceso','cerrado']) })
 };
 const attribution = (max: number) => z.string().trim().max(max).default('');
