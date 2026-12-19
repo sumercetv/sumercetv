@@ -298,3 +298,18 @@
 /* Filtro de categorías de Noticias: botones redondos, no pestañas. */
 .news-filter ul{flex-wrap:wrap;gap:10px;overflow:visible;padding:0}
 .news-filter a{background:var(--brand-white);border:1.5px solid var(--brand-blue);border-radius:40px;min-height:44px}
+/* En vivo en computador: reproductor grande, hasta 1400 px, que cabe en la pantalla sin bajar.
+   El encabezado queda en una línea para dejarle el alto a la pantalla. */
+@media(min-width:701px){
+  .page-heading-compact:has(+.live-stage){display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding:14px 0 12px}
+  .page-heading-compact:has(+.live-stage) .breadcrumb{display:none}
+  .page-heading-compact:has(+.live-stage) h1{font-size:clamp(1.5rem,2.2vw,2rem);margin:0}
+  .page-heading-compact:has(+.live-stage)>p{font-size:.9rem}
+  .live-stage{padding-bottom:56px}
+  .live-stage>.container{width:min(1400px,calc(100% - 64px))}
+  .live-stage .player-shell{max-width:min(100%,calc((100dvh - 190px) * 16 / 9),1400px)}
+}
+/* Marca DIFERIDO: botón para volver a la señal en vivo. */
+.pc-behind{border:0;background:rgb(255 255 255 / .16);border-radius:30px;padding:6px 12px;min-height:36px;cursor:pointer}
+.pc-behind .pc-live-dot{background:var(--brand-yellow)}
+@media(hover:hover){.pc-behind:hover{background:var(--brand-yellow);color:var(--brand-blue)}}
