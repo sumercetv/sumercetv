@@ -533,14 +533,15 @@ export const resources: Record<string, Resource> = {
       },
       {
         name: "privacy",
-        label: "Aviso de tratamiento de datos",
+        label: "Resumen del aviso de datos (uso interno)",
         type: "textarea",
         required: true,
+        hint: "No se muestra en el sitio. La política completa está en /privacidad y toma la razón social, el NIT y la dirección de src/config/site.ts.",
         group: "Formulario de contacto",
       },
       {
         name: "privacy_ready",
-        label: "Aviso aprobado y habilitado para recibir solicitudes",
+        label: "Política aprobada: el formulario recibe solicitudes",
         type: "checkbox",
       },
       {
