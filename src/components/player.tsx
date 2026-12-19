@@ -12,8 +12,11 @@ export function Player({ stream, whatsapp = '' }: { stream: Stream; whatsapp?: s
   const [status,setStatus] = useState<'idle'|'loading'|'playing'|'paused'|'error'>('idle');
   const [attempt,setAttempt] = useState(0);
   const [muted,setMuted] = useState(true);
+  const [volume,setVolume] = useState(1);
+  const [full,setFull] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLDivElement>(null);
+  useEffect(()=>{ const sync=()=>setFull(document.fullscreenElement===frame.current); document.addEventListener('fullscreenchange',sync); return ()=>document.removeEventListener('fullscreenchange',sync); },[]);
   const ready = stream.enabled && stream.published && !!stream.source_url;
   const embed = stream.source_type === 'embed' && allowedEmbed(stream.source_url);
   useEffect(()=>{
@@ -60,11 +63,28 @@ export function Player({ stream, whatsapp = '' }: { stream: Stream; whatsapp?: s
     return ()=>{ disposed=true;clearTimeout(retry);clearTimeout(watchdog);hls?.destroy();el.removeEventListener('playing',playing);el.removeEventListener('waiting',waiting);el.removeEventListener('stalled',waiting);el.removeEventListener('pause',paused);el.removeEventListener('ended',fail);el.removeEventListener('error',nativeError);el.removeAttribute('src');el.load(); };
   },[started,ready,embed,stream.source_url,attempt]);
   function start(){setStatus('loading');setStarted(true);track('play_en_vivo',{source_type:stream.source_type});}
+  function togglePlay(){const el=video.current;if(!el)return;if(status==='playing')el.pause();else void el.play().catch(()=>setStatus('paused'));}
+  function toggleMute(){const el=video.current;const next=!muted;setMuted(next);if(el){el.muted=next;if(!next&&el.volume===0){el.volume=.6;setVolume(.6);}}}
+  function changeVolume(v:number){const el=video.current;setVolume(v);if(el){el.volume=v;el.muted=v===0;}setMuted(v===0);}
+  function toggleFull(){const el=frame.current;if(document.fullscreenElement){void document.exitFullscreen().catch(()=>{});return;}if(el?.requestFullscreen){void el.requestFullscreen().catch(()=>{});return;}
+    // iPhone: solo el video puede ir a pantalla completa.
+    (video.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null)?.webkitEnterFullscreen?.();}
   // Respaldo cuando la señal no está configurada o no carga: nunca dejar al visitante sin salida.
   const fallback = <div className="player-offline" role={status==='error' ? 'alert' : undefined}><Brand large/><h2>{ready ? 'La señal no está disponible en este momento.' : 'Nos encontramos pronto.'}</h2><p>{ready ? 'Puede ser una pausa en la transmisión. Intenta de nuevo en unos minutos o escríbenos: con gusto te atendemos.' : 'La señal en línea no está disponible en este momento. Escríbenos y con gusto te atendemos.'}</p><div className="actions player-fallback-actions">{ready && status==='error' && <button className="button button-outline" onClick={()=>{setStatus('loading');setAttempt(a=>a+1);}}>Reintentar</button>}{whatsapp && <a className="button button-yellow" href={`https://wa.me/${whatsapp}?text=${encodeURIComponent('Hola SUMERCÉ TV, quiero información sobre la señal y la pauta.')}`} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18}/>Escríbenos por WhatsApp</a>}<Link className="button button-blue" href="/contacto?servicio=Publicidad">Cotizar un espacio</Link></div></div>;
-  const text = !ready ? 'Señal no disponible' : embed ? 'Señal del proveedor' : ({ idle:'Señal lista para consultar', loading:'Conectando con la señal…', playing:'EN VIVO', paused:'Reproducción pausada', error:'No se pudo conectar con la señal' }[status]);
-  return <div ref={frame} className="player-shell"><div className="live-topline"><h2>{stream.title}</h2><span className="status-label" role="status"><Icon name="signal" size={16}/>{!embed && status==='playing' ? 'EN VIVO' : 'Estado de señal'}</span></div><div className="player">
-    {ready && started ? embed ? <iframe src={stream.source_url} title={stream.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"/> : <video ref={video} muted={muted} playsInline preload="none" poster={stream.poster_url && isPublicMedia(stream.poster_url) ? stream.poster_url : undefined} aria-label={stream.title}/> : <>{stream.poster_url && isPublicMedia(stream.poster_url) && <Image quality={85} className="player-poster" src={stream.poster_url} alt="" fill sizes="(max-width: 1200px) 100vw, 1200px"/>}{ready ? <div className="player-offline"><Brand large/><h2>Tu conexión con SUMERCÉ TV.</h2><p>Inicia el reproductor para ver la señal.</p><button className="button button-yellow" onClick={start}><Icon name="play"/>Iniciar reproductor</button></div> : fallback}</>}
+  const text = !ready ? 'Señal no disponible' : embed ? 'Señal del proveedor' : ({ idle:'Señal lista para ver', loading:'Conectando con la señal…', playing:'En vivo', paused:'Pausado', error:'No se pudo conectar con la señal' }[status]);
+  const controls = ready && started && !embed && status!=='error';
+  // Controles dentro de la pantalla, como un televisor: siempre visibles en celular; en computador se ocultan mientras se reproduce y el cursor no está encima.
+  return <div ref={frame} className={`player-shell${full?' is-full':''}`}><div className="player" data-state={controls?status:'idle'}>
+    {ready && started ? embed ? <iframe src={stream.source_url} title={stream.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation"/> : <video ref={video} muted={muted} playsInline preload="none" poster={stream.poster_url && isPublicMedia(stream.poster_url) ? stream.poster_url : undefined} aria-label={stream.title} onClick={togglePlay}/> : <>{stream.poster_url && isPublicMedia(stream.poster_url) && <Image quality={85} className="player-poster" src={stream.poster_url} alt="" fill sizes="(max-width: 1200px) 100vw, 1200px"/>}{ready ? <div className="player-offline player-start"><Brand large/><button className="player-big-play" onClick={start} aria-label="Ver la señal en vivo"><Icon name="play" size={34}/></button><p>Toca para ver la señal en vivo</p></div> : fallback}</>}
     {ready && started && !embed && status==='error' && <div className="player-fallback">{fallback}</div>}
-  </div><div className="player-info"><span role="status" aria-live="polite">{text}</span>{started && <div className="player-actions">{!embed && <><button onClick={()=>{if(status==='playing')video.current?.pause();else void video.current?.play().catch(()=>setStatus('paused'));}}>{status==='playing'?'Pausar':'Reproducir'}</button><button onClick={()=>{setMuted(!muted);if(video.current) video.current.muted=!muted;}}>{muted ? 'Activar audio' : 'Silenciar'}</button><label className="volume-control">Volumen<input type="range" min="0" max="1" step="0.05" defaultValue="1" aria-label="Volumen de la señal" onChange={e=>{if(video.current){video.current.volume=Number(e.target.value);video.current.muted=false;setMuted(false);}}}/></label></>}<button onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{});else void frame.current?.requestFullscreen?.().catch(()=>{});}}>Alternar pantalla completa</button></div>}</div></div>;
+    {controls && status==='loading' && <span className="player-spinner" aria-hidden="true"/>}
+    {controls && <div className="player-bar">
+      <button className="pc-btn" onClick={togglePlay} aria-label={status==='playing'?'Pausar':'Reproducir'} title={status==='playing'?'Pausar':'Reproducir'}><Icon name={status==='playing'?'pause':'play'} size={22}/></button>
+      <button className="pc-btn" onClick={toggleMute} aria-label={muted?'Activar audio':'Silenciar'} title={muted?'Activar audio':'Silenciar'}><Icon name={muted?'mute':'volume'} size={22}/></button>
+      <input className="pc-volume" type="range" min="0" max="1" step="0.05" value={muted?0:volume} aria-label="Volumen" onChange={e=>changeVolume(Number(e.target.value))}/>
+      <span className={`pc-live${status==='playing'?' is-live':''}`}><span className="pc-live-dot" aria-hidden="true"/>{status==='playing'?'EN VIVO':text}</span>
+      <button className="pc-btn pc-full" onClick={toggleFull} aria-label={full?'Salir de pantalla completa':'Pantalla completa'} title={full?'Salir de pantalla completa':'Pantalla completa'}><Icon name={full?'minimize':'maximize'} size={22}/></button>
+    </div>}
+    {controls && muted && status==='playing' && <button className="player-unmute" onClick={toggleMute}><Icon name="mute" size={18}/>Activar audio</button>}
+  </div><p className="sr-only" role="status" aria-live="polite">{text}</p></div>;
 }

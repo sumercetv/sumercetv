@@ -30,7 +30,7 @@ export function Header({ settings }: { settings: Settings }) {
     <div className="container header-inner">
       <Link href="/" aria-label="SUMERCÉ TV, inicio" className="header-brand"><Brand priority /></Link>
       <nav className="desktop-nav" aria-label="Principal">
-        <ul>{links.map(([href, label]) => <li key={href}><NavLink href={href}>{label}<span className="nav-dot" aria-hidden="true"/></NavLink></li>)}</ul>
+        <ul>{links.map(([href, label]) => <li key={href}><NavLink href={href}>{label}</NavLink></li>)}</ul>
       </nav>
       <div className="header-tools">
         <SocialLinks settings={settings} className="header-social"/>
@@ -41,7 +41,7 @@ export function Header({ settings }: { settings: Settings }) {
         <details className="mobile-menu">
           <summary aria-label="Abrir menú de navegación"><span className="burger" aria-hidden="true"><span/><span/><span/></span></summary>
           <div className="mobile-panel">
-            <nav aria-label="Navegación móvil"><ul>{links.map(([href, label]) => <li key={href}><NavLink href={href}>{label}<span className="nav-dot" aria-hidden="true"/></NavLink></li>)}</ul></nav>
+            <nav aria-label="Navegación móvil"><ul>{links.map(([href, label]) => <li key={href}><NavLink href={href}>{label}</NavLink></li>)}</ul></nav>
             <div className="mobile-panel-foot">
               <SocialLinks settings={settings} className="header-social"/>
               <Link href="/contacto" className="button button-yellow">Anuncia tu marca <Icon name="arrow" size={18}/></Link>
