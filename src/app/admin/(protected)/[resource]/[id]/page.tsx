@@ -9,6 +9,7 @@ export default async function Editor({params}:{params:Promise<{resource:string;i
   const {resource,id}=await params;const config=Object.hasOwn(resources,resource)?resources[resource]:undefined;if(!config)notFound();
   const db=await requireAdmin();if(id==='new'&&!config.create)notFound();
   let values:Record<string,unknown>={sort_order:0,priority:0,cta_label:'Solicitar información',category:'Servicio',button_url:'/contacto'};
+  if(resource==='posts')values={category:'Noticias',published_at:new Date().toISOString()};
   if(id!=='new'){
     const {data,error}=await db.from(resource as keyof Rows).select('*').eq('id',id).maybeSingle();
     if(error)return <p className="notice" role="alert">No se pudo cargar el registro. Revisa la conexión y las migraciones.</p>;
