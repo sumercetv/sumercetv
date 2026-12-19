@@ -12,13 +12,9 @@
 .skeleton-line+.skeleton-line{width:min(60%,440px)}
 .skeleton-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
 .skeleton-card{height:180px}
-.desktop-nav a,.admin-nav a,.mobile-menu nav a{position:relative;transition:background .18s ease,box-shadow .18s ease}
-.desktop-nav a[aria-current=page]{box-shadow:0 2px var(--brand-yellow)}
+.admin-nav a{position:relative;transition:background .18s ease,box-shadow .18s ease}
 .nav-pending{position:absolute;right:-17px;top:50%;transform:translateY(-50%);font-size:12px;display:flex}
 .admin-nav .nav-pending{right:5px}
-.mobile-menu[open] nav{animation:route-enter .16s ease-out}
-.mobile-menu[open] summary svg{transform:rotate(45deg)}
-.mobile-menu summary svg{transition:transform .18s ease}
 .service-card,.plan-card,.sponsor-logo{transition:transform .18s ease,border-color .18s ease}
 .text-link svg,.text-link>span{transition:transform .18s ease}
 .button:active{transform:translateY(0)}
@@ -48,7 +44,7 @@
 .image-field .notice{margin:8px 0}
 .image-field .text-link{font-size:.8rem}
 @media(max-width:700px){.image-editor{padding:20px;width:calc(100% - 20px);max-height:calc(100dvh - 20px)}.editor-layout{grid-template-columns:1fr;gap:20px}.editor-preview{position:static;min-height:160px}.editor-preview canvas{max-height:240px}.editor-heading h2{font-size:1.5rem}.editor-heading .button{padding:8px 12px;min-height:44px}.editor-controls .form-row{grid-template-columns:1fr 1fr}.editor-footer .button{flex:1}.skeleton-grid{grid-template-columns:1fr}.skeleton-card:not(:first-child){display:none}}
-@media(prefers-reduced-motion:reduce){.route-entry,.spinner,.skeleton,.image-editor[open],.mobile-menu[open] nav{animation:none}.service-card:hover,.plan-card:hover,.sponsor-logo:hover,.button:hover,.text-link:hover svg{transform:none}}
+@media(prefers-reduced-motion:reduce){.route-entry,.spinner,.skeleton,.image-editor[open]{animation:none}.service-card:hover,.plan-card:hover,.sponsor-logo:hover,.button:hover,.text-link:hover svg{transform:none}}
 
 /* ───── Vida de página: entradas, scroll, hero, ticker y captación ─────
    Solo tokens de marca. La regla global de prefers-reduced-motion (globals.css) anula todo esto. */
@@ -156,7 +152,6 @@ main{overflow-x:clip}
 .float-cta{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;min-height:52px;border-radius:40px;background:var(--brand-blue);color:var(--brand-white);font-size:.85rem;font-weight:700;box-shadow:0 10px 26px color-mix(in srgb,var(--brand-blue) 30%,transparent);animation:float-in .5s ease-out 1s backwards,float-ring 3.2s ease-out 2.4s infinite;transition:transform .18s ease}
 .float-cta:focus-visible{outline-color:var(--brand-yellow);outline-offset:3px}
 @media(hover:hover){.float-cta:hover{transform:translateY(-3px)}}
-.site-footer{padding-bottom:64px}
 @media(max-width:1000px){.lead-block{gap:40px}}
 @media(max-width:700px){.ticker{margin-top:36px;font-size:.62rem;padding:12px 0}.lead-block{grid-template-columns:1fr;gap:30px}.form-panel-pop,.section-photo{box-shadow:8px 10px 0 var(--brand-yellow)}.float-cta{right:14px;bottom:14px;padding:11px 16px;min-height:48px;font-size:.78rem}.hero-points li{font-size:.76rem}}
 /* Sin animación, el trazo del éxito debe verse completo. */
