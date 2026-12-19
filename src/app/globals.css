@@ -128,7 +128,8 @@
 .section-blue .plan-card,.section-blue .calc-panel,.section-blue .form-panel{border-color:transparent;box-shadow:0 18px 40px color-mix(in srgb,var(--brand-blue-dark) 55%,transparent)}
 .section-blue .preview-screen{background:var(--brand-blue);box-shadow:16px 18px 0 var(--brand-yellow)}
 .section-blue .section-photo{box-shadow:16px 18px 0 var(--brand-yellow)}
-.lead-section.section-blue{border-top:0}
+/* motion.css se carga después y pinta .lead-section de claro: esta regla, más específica, mantiene la franja azul. */
+.lead-section.section-blue{background:var(--brand-blue-dark);border-top:0}
 .intro-solo{max-width:820px}
 .intro-solo h2{max-width:none}
 @media(hover:hover){.section-blue .text-link:hover{color:var(--brand-yellow)}
