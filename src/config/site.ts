@@ -10,9 +10,9 @@ export const SITE = {
 
   // Responsable del tratamiento de datos (Ley 1581 de 2012). NIT, dirección y teléfono: agregarlos cuando existan.
   responsible: {
-    legalName: 'Sumerce TV', // Razón social exacta, p. ej. "Nombre S.A.S."
+    legalName: 'SUMERCE TV', // Razón social exacta, p. ej. "Nombre S.A.S."
     nit: '', // NIT con dígito de verificación
-    address: '', // Dirección física de notificaciones
+    address: 'Carrera 7 # 16-82, Centro', // Dirección física de notificaciones
     email: 'sumercetv@gmail.com', // Correo para consultas y reclamos de datos personales
     phone: '', // Teléfono de atención de datos personales
   },
@@ -20,8 +20,8 @@ export const SITE = {
   // Aviso de privacidad: cambia la versión cada vez que cambie el contenido de /privacidad.
   // La versión se guarda con cada lead como prueba del texto que aceptó el titular.
   privacy: {
-    version: '1.0',
-    effectiveDate: '2026-11-27', // AAAA-MM-DD, fecha desde la que rige esta versión
+    version: '1.1',
+    effectiveDate: '2026-12-19', // AAAA-MM-DD, fecha desde la que rige esta versión
   },
 
   // Promesa de respuesta que ve el visitante después de enviar un formulario.
